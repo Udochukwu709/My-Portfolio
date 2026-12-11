@@ -1,0 +1,83 @@
+/* Hero — "Ideas into experiences. Beyond the ordinary."
+   Everything is scoped to .hero, including its fonts (Space Grotesk is
+   approved for the Hero only). */
+.hero {
+  --hero-font-display: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  --hero-font-body: 'Space Grotesk', system-ui, sans-serif;
+  --hero-obsidian: #050605;
+  --hero-warm-white: #f3f1ea;
+  --hero-lime: #c6ff1a;
+
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: var(--hero-obsidian);
+  color: var(--hero-warm-white);
+}
+
+/* Background: darkened artwork (shown without WebGL) under the 3D canvas. */
+.hero__bg { position: absolute; inset: 0; z-index: -2; }
+.hero__poster {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/hero-blocks.jpg') center / cover no-repeat;
+  filter: grayscale(.55) brightness(.26) contrast(1.1);
+}
+.hero__bg canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero.is-live .hero__bg canvas { opacity: 1; }
+
+/* Readability: a light pool of shade behind the headline, edges darkened. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 52%, rgba(5,6,5,.5) 0%, rgba(5,6,5,.28) 60%, rgba(5,6,5,0) 100%),
+    linear-gradient(180deg, rgba(5,6,5,.35) 0%, rgba(5,6,5,0) 18%, rgba(5,6,5,0) 78%, rgba(5,6,5,.75) 100%);
+}
+
+/* Text ignores the pointer so the whole hero drives the blocks. */
+.hero__content { text-align: center; padding: 0 6vw; pointer-events: none; }
+.hero__title {
+  margin: 0;
+  font-family: var(--hero-font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, min(5.6vw, 11vh), 5.8rem);
+  line-height: .95;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 30px rgba(0,0,0,.6);
+}
+.hero__title .accent { color: var(--hero-lime); }
+.hero__sub {
+  /* the one sentence that says what this is: readable, not a caption */
+  margin: 1.6em auto 0;
+  max-width: 38ch;
+  font-family: var(--hero-font-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  line-height: 1.5;
+  letter-spacing: .01em;
+  text-wrap: balance;
+  color: rgba(243,241,234,.8);
+  text-shadow: 0 1px 10px rgba(0,0,0,.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg canvas { transition: none; }
+}
+.force-reduced-motion .hero__bg canvas { transition: none; }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-portfolio.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ideas into Experiences | Portfolio</title>
+    <meta name="description" content="Exploring the intersection of design, technology and human experiences. Digital experience, visual and motion design, and creative technology." />
+    <meta name="theme-color" content="#050605" />
+    <!-- Space Grotesk: approved for the Hero, Introduction, Digital Experience, Visual & Motion Design, Creative Technology, The Journey So Far, Design Philosophy, Have an Idea? and the footer (scoped per section). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/assets/images/hero-blocks.jpg" />
+    <!-- Styles are linked here (not imported from JavaScript) so the hero's
+         design applies even before, or without, the script running. -->
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/sections/hero/hero.css" />
+    <link rel="stylesheet" href="./src/sections/intro/intro.css" />
+    <link rel="stylesheet" href="./src/sections/digital/digital.css" />
+    <link rel="stylesheet" href="./src/sections/visual/visual.css" />
+    <link rel="stylesheet" href="./src/sections/creative/creative.css" />
+    <link rel="stylesheet" href="./src/sections/journey/journey.css" />
+    <link rel="stylesheet" href="./src/sections/philosophy/philosophy.css" />
+    <link rel="stylesheet" href="./src/sections/cta/cta.css" />
+    <link rel="stylesheet" href="./src/transitions/flow.css" />
+  </head>
+  <body>
+    <!-- Persistent route to the contact details (also the first Tab stop); steps aside once the footer is on screen. -->
+    <a class="site-contact" href="#contact"><span class="site-contact__label">Contact</span><svg class="site-contact__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <main id="app">
+      <!-- 1. Hero -->
+      <header class="hero" id="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__poster"></div>
+          <canvas class="hero__canvas"></canvas>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__content">
+          <h1 class="hero__title">
+            <span class="hero__line"><span>Ideas into</span></span>
+            <span class="hero__line"><span class="accent">Experiences.</span></span>
+            <span class="hero__line"><span>Beyond the</span></span>
+            <span class="hero__line"><span>Ordinary</span></span>
+          </h1>
+          <p class="hero__sub">Exploring the intersection of design, technology and human experiences.</p>
+        </div>
+      </header>
+      <!-- 2. A Little Introduction -->
+      <section class="intro" id="introduction" aria-labelledby="intro-title">
+        <div class="intro__grid" aria-hidden="true"></div>
+        <div class="intro__glow" aria-hidden="true"></div>
+        <div class="intro__inner">
+          <h2 class="intro__label" id="intro-title">A Little Introduction</h2>
+          <p class="intro__text">I’m a multidisciplinary designer interested in how people interact with technology and the experiences that shape those interactions. I explore ideas through <span class="hl">visual design</span>, <span class="hl">digital products</span> and <span class="hl">creative experimentation</span>, always looking for ways to turn complex thoughts into simple, meaningful experiences.</p>
+        </div>
+      </section>
+
+      <!-- 3. What I Do: Digital Experience -->
+      <section class="digital" id="digital-experience" aria-labelledby="digital-title">
+        <div class="digital__glow" aria-hidden="true"></div>
+        <div class="digital__inner">
+          <div class="digital__text">
+            <p class="digital__label"><span class="line"><span>What I do</span></span></p>
+            <h2 class="digital__title" id="digital-title">
+              <span class="line"><span>Digital</span></span>
+              <span class="line"><span>Experience</span></span>
+            </h2>
+            <p class="digital__desc"><span class="line"><span>Designing intuitive interfaces and digital products that can put people first</span></span></p>
+          </div>
+          <div class="digital__stage" role="img"
+               aria-label="A laptop and a phone showing a website design, with floating cards for a new order, a client message and sales up 120 percent.">
+            <img class="digital__fallback" data-src="/assets/images/digital-experience.png" alt="" />
+            <canvas class="digital__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I Do: Visual & Motion Design -->
+      <section class="visual" id="visual-motion" aria-labelledby="visual-title">
+        <div class="visual__glow" aria-hidden="true"></div>
+        <div class="visual__inner">
+          <div class="visual__stage" role="img" aria-label="Two wireframe hands meeting in a firm handshake.">
+            <img class="visual__fallback" data-src="/assets/images/visual-handshake.png" alt="" />
+            <canvas class="visual__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="visual__text">
+            <h2 class="visual__title" id="visual-title">
+              <span class="vline"><span>Visual &amp; Motion</span></span>
+              <span class="vline"><span>Design</span></span>
+            </h2>
+            <p class="visual__desc">Creating visual identities, layouts and graphics that communicate ideas clearly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I Do: Creative Technology -->
+      <section class="creative" id="creative-technology" aria-labelledby="creative-title">
+        <div class="creative__glow" aria-hidden="true"></div>
+        <div class="creative__inner">
+          <div class="creative__text">
+            <h2 class="creative__title" id="creative-title">
+              <span class="cline"><span>Creative</span></span>
+              <span class="cline"><span>Technology</span></span>
+            </h2>
+            <p class="creative__desc">Exploring how emerging technologies can create more engaging digital experiences.</p>
+          </div>
+          <div class="creative__stage" role="img"
+               aria-label="A hand types on a laptop showing a code symbol while the other hand draws a lime Bézier path on a tablet with a stylus.">
+            <img class="creative__fallback" data-src="/assets/images/creative-technology.png" alt="" />
+            <canvas class="creative__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey__inner">
+          <div class="journey__globe" aria-hidden="true">
+            <img class="journey__fallback" data-src="/assets/images/journey-globe.png" alt="" />
+            <canvas class="journey__canvas"></canvas>
+          </div>
+          <div class="journey__head">
+            <h2 class="journey__title" id="journey-title">
+              <span class="jline"><span>The Journey</span></span>
+              <span class="jline"><span>So Far</span></span>
+            </h2>
+            <div class="journey__note">
+              <p class="journey__sentence">Every experience adds a new perspective.</p>
+            </div>
+          </div>
+          <!-- Built from src/content/projects.js -->
+          <ol class="journey__list" aria-label="Projects"></ol>
+        </div>
+      </section>
+
+      <section class="philosophy" id="design-philosophy" aria-label="Design philosophy">
+        <div class="philosophy__stage">
+          <canvas class="philosophy__canvas" aria-hidden="true"></canvas>
+          <h2 class="philosophy__statement">A good design isn’t just what people <em class="ph__key">see.</em> It’s what they <em class="ph__key">understand,</em> <em class="ph__key">feel</em> and <em class="ph__key">experience.</em></h2>
+        </div>
+      </section>
+
+      <section class="cta" id="have-an-idea" aria-labelledby="cta-title">
+        <div class="cta__inner">
+          <h2 class="cta__title" id="cta-title">
+            <span class="cta__line cta__line--small"><span>Have an idea?</span></span>
+            <a class="cta__link" href="https://wa.me/2348037241201" target="_blank" rel="noopener noreferrer">
+              <span class="cta__line"><span>Let’s bring it</span></span>
+              <span class="cta__line"><span>to <em class="cta__key">life</em></span></span>
+              <span class="cta__rule" aria-hidden="true"></span>
+              <span class="vh cta__dest"> — Message me on WhatsApp (opens in a new tab)</span>
+            </a>
+          </h2>
+          <div class="cta__stage" aria-hidden="true">
+            <img class="cta__fallback" data-src="/assets/images/cta-sculpture.png" alt="" />
+            <canvas class="cta__canvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contact" tabindex="-1">
+      <div class="footer__inner">
+        <h2 class="footer__label"><span class="footer__mask"><span class="footer__item">Contact</span></span></h2>
+        <!-- Filled from src/content/contact.js -->
+        <ul class="footer__list">
+          <li><a href="tel:08037241201">08037241201</a></li>
+          <li><a href="https://wa.me/2348037241201" target="_blank" rel="noopener noreferrer">WhatsApp<span class="vh"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

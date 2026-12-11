@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+
+# Build output (Vercel builds its own)
+dist
+dist-ssr
+build
+
+# Environment files and credentials (none are needed today)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+
+# Vercel's local project link
+.vercel
+
+# Claude Code's local settings for this machine
+.claude/
+
+# Local design checkpoints (rollback copies; Git history replaces them)
+checkpoints/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Caches and temporary files
+.cache
+.vite
+.eslintcache
+*.tmp
+*.temp
+tmp/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

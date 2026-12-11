@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · Hero → Introduction → Digital Experience</title>
+<!-- Space Grotesk: approved for the Hero, Introduction and Digital Experience (scoped per section). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="/assets/images/hero-blocks.jpg" />
+<link rel="stylesheet" href="../src/style.css" />
+<link rel="stylesheet" href="../src/sections/hero/hero.css" />
+<link rel="stylesheet" href="../src/sections/intro/intro.css" />
+<link rel="stylesheet" href="../src/sections/digital/digital.css" />
+<link rel="stylesheet" href="../src/transitions/flow.css" />
+<style>
+  .lab-end { height: 70vh; display: grid; place-items: center; color: #5d5f5a; background: #0b0c0b;
+    font: 13px/1.5 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+  <main id="app">
+    <!-- 1. Hero -->
+    <header class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__poster"></div>
+        <canvas class="hero__canvas"></canvas>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <span class="hero__line"><span>Ideas into</span></span>
+          <span class="hero__line"><span class="accent">Experiences.</span></span>
+          <span class="hero__line"><span>Beyond the</span></span>
+          <span class="hero__line"><span>Ordinary</span></span>
+        </h1>
+        <p class="hero__sub">Exploring the intersection of design, technology and human experiences.</p>
+      </div>
+    </header>
+
+    <!-- 2. A Little Introduction -->
+    <section class="intro" id="introduction" aria-labelledby="intro-title">
+      <div class="intro__grid" aria-hidden="true"></div>
+      <div class="intro__glow" aria-hidden="true"></div>
+      <div class="intro__inner">
+        <h2 class="intro__label" id="intro-title">A Little Introduction</h2>
+        <p class="intro__text">I’m a multidisciplinary designer interested in how people interact with technology and the experiences that shape those interactions. I explore ideas through <span class="hl">visual design</span>, <span class="hl">digital products</span> and <span class="hl">creative experimentation</span>, always looking for ways to turn complex thoughts into simple, meaningful experiences.</p>
+      </div>
+    </section>
+
+    <!-- 3. What I Do: Digital Experience -->
+    <section class="digital" id="digital-experience" aria-labelledby="digital-title">
+      <div class="digital__glow" aria-hidden="true"></div>
+      <div class="digital__inner">
+        <div class="digital__text">
+          <p class="digital__label"><span class="line"><span>What I do</span></span></p>
+          <h2 class="digital__title" id="digital-title">
+            <span class="line"><span>Digital</span></span>
+            <span class="line"><span>Experience</span></span>
+          </h2>
+          <p class="digital__desc"><span class="line"><span>Designing intuitive interfaces and digital products that can put people first</span></span></p>
+        </div>
+        <div class="digital__stage" role="img"
+             aria-label="A laptop and a phone showing a website design, with floating cards for a new order, a client message and sales up 120 percent.">
+          <img class="digital__fallback" data-src="/assets/images/digital-experience.png" alt="" />
+          <canvas class="digital__canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="lab-end">end of flow</div>
+  <script type="module" src="./flow.js"></script>
+</body>
+</html>

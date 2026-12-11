@@ -1,0 +1,119 @@
+/* Design Philosophy. Scoped to .philosophy. Space Grotesk like the other
+   sections (scoped, never global). */
+
+.philosophy {
+  --ph-white: #f3f1ea;
+  --ph-lime: #c6ff1a;
+  --ph-bg: #0b0c0b; /* same as The Journey So Far: no seam */
+  --ph-font: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  position: relative;
+  /* taller than the screen: the sticky stage holds the statement for a
+     short stretch (about three quarters of a screen) */
+  height: 175vh;
+  background: var(--ph-bg);
+  color: var(--ph-white);
+}
+
+.philosophy__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  /* the statement sits a little above centre, the folds below (as drawn) */
+  padding: 0 clamp(20px, 5vw, 80px) 12vh;
+}
+
+.philosophy__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.philosophy.is-live .philosophy__canvas { opacity: 1; }
+
+/* no WebGL: a still, soft impression of the folds */
+.philosophy.no-webgl .philosophy__stage {
+  background:
+    radial-gradient(120% 40% at 30% 78%, rgba(120, 122, 118, .16), transparent 70%),
+    radial-gradient(90% 30% at 75% 66%, rgba(150, 152, 148, .12), transparent 70%),
+    var(--ph-bg);
+}
+.philosophy.no-webgl .philosophy__canvas { display: none; }
+
+.philosophy__statement {
+  margin: 0;
+  /* line 1 ("A good design isn’t just what") is ~14.3em wide: this keeps the
+     artwork’s four-line arrangement */
+  max-width: 14.7em;
+  font-family: var(--ph-font);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ph-white);
+}
+/* before the script runs (or without it), the key words are already lime */
+.philosophy__statement .ph__key { font-style: normal; color: var(--ph-lime); }
+
+.ph__w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for the glyphs inside the mask */
+  padding: .06em .03em .1em;
+  margin: -.06em -.03em -.1em;
+}
+.ph__in { display: inline-block; will-change: transform; }
+/* lime fills each key word from left to right (the timeline moves the
+   background from the white half to the lime half) */
+.ph__in--key {
+  background-image: linear-gradient(90deg, var(--ph-lime) 0 46%, var(--ph-white) 54% 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* the mask's padding: keep the painted text inside the gradient box */
+  padding: 0 .04em;
+  margin: 0 -.04em;
+}
+
+.philosophy .vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- phones and portrait tablets: bigger words on fewer per line ---- */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 539px) {
+  .philosophy { height: 160vh; }
+  .philosophy__stage { padding-bottom: 10vh; }
+  .philosophy__statement {
+    max-width: 11.5em;
+    font-size: clamp(1.9rem, 8.4vw, 4.2rem);
+    line-height: 1.06;
+  }
+}
+
+/* ---- reduced motion: no hold, everything shown at once ---- */
+.philosophy.is-static { height: auto; }
+.philosophy.is-static .philosophy__stage { position: relative; min-height: 100vh; min-height: 100svh; }
+.philosophy.is-static .ph__in { transform: none !important; will-change: auto; }
+.philosophy.is-static .ph__in--key { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--ph-lime); }
+@media (prefers-reduced-motion: reduce) {
+  .philosophy__canvas { transition: none; }
+}

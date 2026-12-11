@@ -1,0 +1,93 @@
+/* Site-wide base. Deliberately sets no brand font: each section scopes its
+   own typography (the Hero uses Space Grotesk via hero.css). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #050605;
+  color: #f3f1ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* the footer is the Contact link's focus target */
+.footer:focus { outline: none; }
+
+/* Persistent Contact link: an editorial text link, top right, its right edge
+   on the sections' side gutter (or the 1560px column on wide screens).
+   Warm white type, a small lime arrow; on hover a lime rule draws under the
+   word, the word warms to lime and the arrow nudges up and right.
+   Hidden while the footer (the contact details themselves) is on screen. */
+.site-contact {
+  --sc-white: #f3f1ea;
+  --sc-lime: #c6ff1a;
+  --sc-ease: cubic-bezier(.23, 1, .32, 1);
+  position: fixed;
+  top: calc(clamp(16px, 3.2vh, 36px) + env(safe-area-inset-top, 0px));
+  right: max(clamp(20px, 5vw, 80px), calc((100% - 1560px) / 2), env(safe-area-inset-right, 0px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  /* 44px touch target; the extra width sits to the left so the arrow's edge
+     stays exactly on the gutter */
+  min-height: 44px;
+  padding-left: 14px;
+  color: var(--sc-white);
+  font: 500 13px/1 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .3s ease, transform .3s var(--sc-ease), visibility 0s;
+}
+.site-contact__label {
+  position: relative;
+  padding: 4px 0;
+  /* letter-spacing adds space after the last letter; keep the gap even */
+  margin-right: -.14em;
+  transition: color .25s ease;
+}
+.site-contact__label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: .14em;
+  bottom: 0;
+  height: 1px;
+  background: var(--sc-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--sc-ease);
+}
+.site-contact__arrow {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  color: var(--sc-lime);
+  transition: transform .3s var(--sc-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-contact:hover .site-contact__label { color: var(--sc-lime); }
+  .site-contact:hover .site-contact__label::after { transform: scaleX(1); }
+  .site-contact:hover .site-contact__arrow { transform: translate(2px, -2px); }
+}
+.site-contact:focus { outline: none; }
+.site-contact:focus-visible .site-contact__label::after { transform: scaleX(1); }
+.site-contact:focus-visible .site-contact__arrow { transform: translate(2px, -2px); }
+.site-contact:focus-visible { outline: 1px solid var(--sc-lime); outline-offset: 6px; }
+.site-contact.is-hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s .2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-contact, .site-contact.is-hidden, .site-contact__label, .site-contact__label::after, .site-contact__arrow { transition: none; }
+}
+.force-reduced-motion .site-contact, .force-reduced-motion .site-contact.is-hidden,
+.force-reduced-motion .site-contact__label, .force-reduced-motion .site-contact__label::after,
+.force-reduced-motion .site-contact__arrow { transition: none; }

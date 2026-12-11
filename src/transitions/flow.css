@@ -1,0 +1,9 @@
+/* Hero → Intro → Digital Experience flow. Only adds the masks the hero
+   headline needs for its line-by-line exit; looks identical at rest. */
+.hero__title .hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0 .04em .1em; /* room for descenders and the text shadow */
+  margin: 0 -.04em -.1em;
+}
+.hero__title .hero__line > span { display: inline-block; will-change: transform; }

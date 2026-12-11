@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · Digital Experience</title>
+<!-- Space Grotesk, matching the Hero (scoped, not a site-wide font). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../src/style.css" />
+<link rel="stylesheet" href="../src/sections/digital/digital.css" />
+<style>
+  .lab-spacer { height: 85vh; display: grid; place-items: center; color: #5d5f5a;
+    font: 13px/1.5 ui-monospace, Menlo, monospace; text-align: center; background: #050605; }
+</style>
+</head>
+<body>
+  <div class="lab-spacer">Lab · Digital Experience<br />scroll down ↓</div>
+
+  <section class="digital" id="digital-experience" aria-labelledby="digital-title">
+    <div class="digital__glow" aria-hidden="true"></div>
+    <div class="digital__inner">
+      <div class="digital__text">
+        <p class="digital__label"><span class="line"><span>What I do</span></span></p>
+        <h2 class="digital__title" id="digital-title">
+          <span class="line"><span>Digital</span></span>
+          <span class="line"><span>Experience</span></span>
+        </h2>
+        <p class="digital__desc"><span class="line"><span>Designing intuitive interfaces and digital products that can put people first</span></span></p>
+      </div>
+      <div class="digital__stage" role="img"
+           aria-label="A laptop and a phone showing a website design, with floating cards for a new order, a client message and sales up 120 percent.">
+        <img class="digital__fallback" data-src="/assets/images/digital-experience.png" alt="" />
+        <canvas class="digital__canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <div class="lab-spacer">end of section</div>
+  <script type="module" src="./digital-experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · Creative Technology → The Journey So Far</title>
+<!-- Space Grotesk: scoped per section. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../src/style.css" />
+<link rel="stylesheet" href="../src/sections/creative/creative.css" />
+<link rel="stylesheet" href="../src/sections/journey/journey.css" />
+<style>
+  .lab-gap, .lab-end { display: grid; place-items: center; color: #5d5f5a; background: #0b0c0b;
+    font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .lab-gap { height: 40vh; }
+  .lab-end { height: 60vh; }
+</style>
+</head>
+<body>
+  <main id="app">
+    <div class="lab-gap">scroll ↓ — Creative Technology → The Journey So Far</div>
+
+    <!-- What I Do: Creative Technology (approved; unchanged) -->
+    <section class="creative" id="creative-technology" aria-labelledby="creative-title">
+      <div class="creative__glow" aria-hidden="true"></div>
+      <div class="creative__inner">
+        <div class="creative__text">
+          <h2 class="creative__title" id="creative-title">
+            <span class="cline"><span>Creative</span></span>
+            <span class="cline"><span>Technology</span></span>
+          </h2>
+          <p class="creative__desc">Exploring how emerging technologies can create more engaging digital experiences.</p>
+        </div>
+        <div class="creative__stage" role="img"
+             aria-label="A hand types on a laptop showing a code symbol while the other hand draws a lime Bézier path on a tablet with a stylus.">
+          <img class="creative__fallback" data-src="/assets/images/creative-technology.png" alt="" />
+          <canvas class="creative__canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Journey So Far -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey__inner">
+        <div class="journey__globe" aria-hidden="true">
+          <img class="journey__fallback" data-src="/assets/images/journey-globe.png" alt="" />
+          <canvas class="journey__canvas"></canvas>
+        </div>
+        <div class="journey__head">
+          <h2 class="journey__title" id="journey-title">
+            <span class="jline"><span>The Journey</span></span>
+            <span class="jline"><span>So Far</span></span>
+          </h2>
+          <div class="journey__note">
+            <p class="journey__sentence">Every experience adds a new perspective.</p>
+          </div>
+        </div>
+        <!-- Built from src/content/projects.js -->
+        <ol class="journey__list" aria-label="Projects"></ol>
+      </div>
+    </section>
+
+    <div class="lab-end">end of lab page</div>
+  </main>
+  <script type="module" src="./journey.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* What I Do — Creative Technology. Scoped to .creative. Space Grotesk like
+   the other sections (scoped, never global). */
+
+.creative {
+  --ct-display: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  --ct-body: 'Space Grotesk', system-ui, sans-serif;
+  --ct-white: #f3f1ea;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  overflow-x: clip;
+  min-height: clamp(640px, 96vh, 1000px);
+  display: grid;
+  align-items: center;
+  padding: clamp(56px, 8vh, 110px) clamp(20px, 5vw, 80px);
+  background: #0b0c0b;
+  color: var(--ct-white);
+}
+
+/* Dark and understated: the faint lime swoosh of the artwork, in CSS. */
+.creative__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 72% 66%, rgba(198, 255, 26, .05), rgba(198, 255, 26, 0) 70%),
+    radial-gradient(30% 26% at 20% 10%, rgba(198, 255, 26, .03), rgba(198, 255, 26, 0) 70%),
+    linear-gradient(180deg, #0b0c0b 0%, #0d0e0d 55%, #0b0c0b 100%);
+}
+
+.creative__inner {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 56px);
+}
+
+.creative__text { position: relative; z-index: 1; }
+
+.creative__title {
+  margin: 0;
+  font-family: var(--ct-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5.2vw, 5.4rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+/* Each heading line is uncovered from below through its own mask. */
+.creative__title .cline { display: block; overflow: hidden; white-space: nowrap; padding-bottom: .06em; margin-bottom: -.06em; }
+.creative__title .cline > span { display: inline-block; }
+
+.creative__desc {
+  margin: 1.3em 0 0;
+  max-width: 42ch;
+  font-family: var(--ct-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: rgba(243, 241, 234, .66);
+}
+.creative__desc .w { display: inline-block; white-space: pre; }
+.creative .vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.creative__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.22;
+}
+.creative__canvas,
+.creative__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* The canvas bleeds past the stage — up into the section above, where the
+   transition lines begin, and out to the sides for the forearms. */
+.creative__canvas {
+  inset: auto;
+  left: -22%;
+  top: -40%;
+  width: 128%;
+  height: 152%;
+  pointer-events: none;
+  /* Forearms dissolve into the dark instead of stopping on the canvas edge. */
+  /* Both forearms dissolve into the dark at the sides (no hard canvas edge
+     on the right hand), and the scene fades out at the bottom. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 90%, transparent 100%), linear-gradient(0deg, transparent 0, #000 13%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 90%, transparent 100%), linear-gradient(0deg, transparent 0, #000 13%);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.creative.is-live .creative__canvas { opacity: 1; }
+.creative__fallback { object-fit: contain; display: none; }
+.creative.no-webgl .creative__fallback { display: block; }
+.creative.no-webgl .creative__canvas { display: none; }
+
+@media (max-width: 1100px) {
+  .creative__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+
+/* Phone and portrait tablet: text first, then the scene, full width. */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 539px) {
+  .creative { min-height: 0; padding-top: 64px; padding-bottom: 40px; }
+  .creative__inner { grid-template-columns: 1fr; gap: 8px; }
+  .creative__stage { width: calc(100% + 24px); margin: 0 -12px; aspect-ratio: 1 / .9; }
+  .creative__canvas {
+    left: 0; top: -26%; width: 100%; height: 132%;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 12%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 12%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  .creative { padding-top: 96px; padding-bottom: 72px; }
+  /* room under the description: the laptop lid must start below the text */
+  .creative__stage { aspect-ratio: 1 / .78; margin-top: clamp(40px, 7vw, 80px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative__canvas { transition: none; }
+}
+.force-reduced-motion .creative__canvas { transition: none; }

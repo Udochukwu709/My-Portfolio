@@ -1,0 +1,147 @@
+/* What I Do — Visual & Motion Design. Scoped to .visual. Space Grotesk like
+   the Hero, Introduction and Digital Experience (scoped, never global). */
+
+.visual {
+  --vm-display: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  --vm-body: 'Space Grotesk', system-ui, sans-serif;
+  --vm-white: #f3f1ea;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  overflow-x: clip;
+  min-height: clamp(620px, 92vh, 960px);
+  display: grid;
+  align-items: center;
+  padding: clamp(56px, 8vh, 110px) clamp(20px, 5vw, 80px);
+  background: #0b0c0b;
+  color: var(--vm-white);
+}
+
+/* Dark, minimal: a faint cool light where the hands meet. */
+.visual__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 30% 52%, rgba(214, 222, 236, .045), rgba(214, 222, 236, 0) 70%),
+    linear-gradient(180deg, #0b0c0b 0%, #0d0e0d 50%, #0b0c0b 100%);
+}
+
+.visual__inner {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 56px);
+}
+
+.visual__text {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: clamp(8px, 6vh, 80px);
+  text-align: right;
+}
+
+.visual__title {
+  margin: 0;
+  font-family: var(--vm-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.5vw, 4.9rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+/* Heading lines are revealed through a clip (see visual.js). */
+.visual__title .vline { display: block; white-space: nowrap; }
+.visual__title .vline > span { display: inline-block; padding: 0 .02em .06em; }
+
+.visual__desc {
+  margin: 1.4em 0 0 auto;
+  max-width: 30ch;
+  font-family: var(--vm-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: rgba(243, 241, 234, .66);
+}
+.visual__desc .w { display: inline-block; white-space: pre; }
+.visual .vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visual__stage {
+  position: relative;
+  /* the hands sit high in the camera frame; this lowers them so the
+     section is balanced instead of leaving its lower third empty */
+  top: clamp(24px, 9vh, 110px);
+  grid-column: 1;
+  grid-row: 1;
+  width: 108%;
+  margin-left: -4%;
+  aspect-ratio: 1.22;
+}
+.visual__canvas,
+.visual__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* The canvas bleeds past the stage: up into the section above (where the
+   transition lines begin) and right, under the text, where the forearm runs.
+   The camera stays framed on the stage. */
+.visual__canvas {
+  inset: auto;
+  left: -6%;
+  top: -42%;
+  width: 128%;
+  height: 150%;
+  pointer-events: none;
+  /* The right forearm fades out before it reaches the text. */
+  -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent 96%);
+  mask-image: linear-gradient(90deg, #000 68%, transparent 96%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.visual.is-live .visual__canvas { opacity: 1; }
+.visual__fallback { object-fit: contain; display: none; }
+.visual.no-webgl .visual__fallback { display: block; }
+.visual.no-webgl .visual__canvas { display: none; }
+
+/* Tablet: a little more room for the text. */
+@media (max-width: 1100px) {
+  .visual__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+/* Phone and portrait tablet: text first, the handshake below it, full width. */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 539px) {
+  .visual { min-height: 0; padding-top: 64px; padding-bottom: 40px; }
+  .visual__inner { grid-template-columns: 1fr; gap: 4px; }
+  .visual__text { grid-column: 1; grid-row: 1; margin-top: 0; text-align: left; }
+  .visual__desc { margin-left: 0; }
+  .visual__stage { top: 0; grid-column: 1; grid-row: 2; width: calc(100% + 24px); margin: 0 -12px; aspect-ratio: 1 / .86; }
+  .visual__canvas { left: 0; top: -30%; width: 100%; height: 136%; -webkit-mask-image: none; mask-image: none; }
+}
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  .visual { padding-top: 96px; padding-bottom: 72px; }
+  .visual__stage { aspect-ratio: 1 / .72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual__canvas { transition: none; }
+}
+.force-reduced-motion .visual__canvas { transition: none; }

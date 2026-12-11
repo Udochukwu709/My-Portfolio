@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · The Journey So Far → Design Philosophy</title>
+<!-- Space Grotesk, scoped per section (approved for the earlier sections; proposed here) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../src/style.css" />
+<link rel="stylesheet" href="../src/sections/journey/journey.css" />
+<link rel="stylesheet" href="../src/sections/philosophy/philosophy.css" />
+<style>
+  .lab-gap, .lab-end { display: grid; place-items: center; color: #5d5f5a; background: #0b0c0b;
+    font: 500 12px/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .lab-gap { height: 30vh; }
+  .lab-end { height: 100vh; background: #0b0c0b; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="lab-gap">scroll ↓ — The Journey So Far → Design Philosophy</div>
+      <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey__inner">
+          <div class="journey__globe" aria-hidden="true">
+            <img class="journey__fallback" data-src="/assets/images/journey-globe.png" alt="" />
+            <canvas class="journey__canvas"></canvas>
+          </div>
+          <div class="journey__head">
+            <h2 class="journey__title" id="journey-title">
+              <span class="jline"><span>The Journey</span></span>
+              <span class="jline"><span>So Far</span></span>
+            </h2>
+            <div class="journey__note">
+              <p class="journey__sentence">Every experience adds a new perspective.</p>
+            </div>
+          </div>
+          <!-- Built from src/content/projects.js -->
+          <ol class="journey__list" aria-label="Projects"></ol>
+        </div>
+      </section>
+
+      <section class="philosophy" id="design-philosophy" aria-label="Design philosophy">
+        <div class="philosophy__stage">
+          <canvas class="philosophy__canvas" aria-hidden="true"></canvas>
+          <h2 class="philosophy__statement">A good design isn’t just what people <em class="ph__key">see.</em> It’s what they <em class="ph__key">understand,</em> <em class="ph__key">feel</em> and <em class="ph__key">experience.</em></h2>
+        </div>
+      </section>
+
+    <div class="lab-end">Have an Idea? — next section (not built yet)</div>
+  </main>
+  <script type="module" src="./philosophy.js"></script>
+</body>
+</html>

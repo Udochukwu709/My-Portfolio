@@ -1,0 +1,134 @@
+/* What I Do — Digital Experience. Scoped to .digital. Typography matches the
+   Hero (Space Grotesk, scoped to these sections, never global). */
+
+.digital {
+  --dx-display: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  --dx-body: 'Space Grotesk', system-ui, sans-serif;
+  --dx-white: #f3f1ea;
+  --dx-lime: #c6ff1a;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: clamp(620px, 92vh, 960px);
+  display: grid;
+  align-items: center;
+  padding: clamp(56px, 8vh, 110px) clamp(20px, 5vw, 80px);
+  background: #0b0c0b;
+  color: var(--dx-white);
+}
+
+/* The faint lime swoosh from the original artwork, done in CSS. */
+.digital__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 0% 62%, rgba(198, 255, 26, .07), rgba(198, 255, 26, 0) 70%),
+    radial-gradient(40% 35% at 100% 0%, rgba(198, 255, 26, .05), rgba(198, 255, 26, 0) 70%),
+    linear-gradient(180deg, #0b0c0b 0%, #0e0f0e 55%, #0b0c0b 100%);
+}
+
+.digital__inner {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 56px);
+}
+
+.digital__label {
+  margin: 0 0 .5em;
+  font-family: var(--dx-display);
+  font-weight: 700;
+  font-size: clamp(.85rem, 1.1vw, 1.15rem);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.digital__title {
+  margin: 0;
+  font-family: var(--dx-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5.2vw, 5.4rem); /* shared with Creative Technology and The Journey */
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+
+.digital__desc {
+  margin: 1.3em 0 0;
+  max-width: 40ch;
+  font-family: var(--dx-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: rgba(243, 241, 234, .66);
+}
+
+/* Reveal masks: each line slides up from behind its own edge. */
+.digital .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .06em;
+}
+.digital .line > span { display: block; will-change: transform; }
+
+.digital__stage {
+  position: relative;
+  width: 112%;
+  margin-right: -6%;
+  aspect-ratio: 1.22;
+}
+.digital__canvas,
+.digital__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* The canvas bleeds past the stage so cards near the edge never clip;
+   the camera stays framed on the stage itself. */
+.digital__canvas {
+  /* explicit size: a canvas's own pixel size would win over 'auto' */
+  inset: auto;
+  left: -18%;
+  top: -8%;
+  width: 118%;
+  height: 116%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.digital.is-live .digital__canvas { opacity: 1; }
+.digital__fallback { object-fit: contain; display: none; }
+.digital.no-webgl .digital__fallback { display: block; }
+.digital.no-webgl .digital__canvas { display: none; }
+
+/* Flow mode (Hero → Intro → Digital Experience): the canvas also reaches up
+   into the section above, where the transition lines first appear. */
+.digital--flow { overflow: visible; overflow-x: clip; }
+.digital--flow .digital__canvas { top: -45%; height: 153%; }
+
+/* Phone and portrait tablet: text first, devices below (as Visual & Motion
+   and Creative Technology recompose at the same sizes). */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 539px) {
+  .digital { min-height: 0; padding-top: 72px; padding-bottom: 48px; }
+  .digital__inner { grid-template-columns: 1fr; gap: 8px; }
+  .digital__stage { width: calc(100% + 24px); margin: 0 -12px; aspect-ratio: 1 / .8; }
+  .digital__canvas { left: 0; top: -6%; width: 100%; height: 112%; }
+  .digital--flow .digital__canvas { top: -40%; height: 146%; }
+}
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  .digital { padding-top: 96px; padding-bottom: 72px; }
+  .digital__stage { width: 100%; margin: 24px 0 0; aspect-ratio: 1 / .72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digital__canvas { transition: none; }
+}
+.force-reduced-motion .digital__canvas { transition: none; }

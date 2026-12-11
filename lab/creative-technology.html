@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · Visual &amp; Motion Design → Creative Technology</title>
+<!-- Space Grotesk: scoped per section. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../src/style.css" />
+<link rel="stylesheet" href="../src/sections/visual/visual.css" />
+<link rel="stylesheet" href="../src/sections/creative/creative.css" />
+<style>
+  .lab-gap, .lab-end { display: grid; place-items: center; color: #5d5f5a; background: #0b0c0b;
+    font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .lab-gap { height: 40vh; }
+  .lab-end { height: 70vh; }
+</style>
+</head>
+<body>
+  <main id="app">
+    <div class="lab-gap">scroll ↓ — Visual &amp; Motion Design → Creative Technology</div>
+
+    <!-- What I Do: Visual & Motion Design -->
+    <section class="visual" id="visual-motion" aria-labelledby="visual-title">
+      <div class="visual__glow" aria-hidden="true"></div>
+      <div class="visual__inner">
+        <div class="visual__stage" role="img" aria-label="Two wireframe hands meeting in a firm handshake.">
+          <img class="visual__fallback" data-src="/assets/images/motion.png" alt="" />
+          <canvas class="visual__canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="visual__text">
+          <h2 class="visual__title" id="visual-title">
+            <span class="vline"><span>Visual &amp; Motion</span></span>
+            <span class="vline"><span>Design</span></span>
+          </h2>
+          <p class="visual__desc">Creating visual identities, layouts and graphics that communicate ideas clearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do: Creative Technology -->
+    <section class="creative" id="creative-technology" aria-labelledby="creative-title">
+      <div class="creative__glow" aria-hidden="true"></div>
+      <div class="creative__inner">
+        <div class="creative__text">
+          <h2 class="creative__title" id="creative-title">
+            <span class="cline"><span>Creative</span></span>
+            <span class="cline"><span>Technology</span></span>
+          </h2>
+          <p class="creative__desc">Exploring how emerging technologies can create more engaging digital experiences.</p>
+        </div>
+        <div class="creative__stage" role="img"
+             aria-label="A hand types on a laptop showing a code symbol while the other hand draws a lime Bézier path on a tablet with a stylus.">
+          <img class="creative__fallback" data-src="/assets/images/creative-technology.png" alt="" />
+          <canvas class="creative__canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="lab-end">end of lab</div>
+  <script type="module" src="./creative-technology.js"></script>
+</body>
+</html>

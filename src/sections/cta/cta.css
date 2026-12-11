@@ -1,0 +1,213 @@
+/* "Have an Idea?" call to action and the footer. Scoped to .cta / .footer.
+   Space Grotesk like the other sections (scoped, never global). */
+
+.cta {
+  --cta-white: #f3f1ea;
+  --cta-lime: #c6ff1a;
+  --cta-bg: #0b0c0b; /* continues Design Philosophy's darkness */
+  --cta-font: 'Space Grotesk', 'Arial Narrow', system-ui, sans-serif;
+  --cta-ease: cubic-bezier(.16, 1, .3, 1);
+  /* The last screen holds the whole close: the CTA and the footer share one
+     viewport, so the sculpture and the title are never cropped at the end.
+     --footer-h is measured by cta.js; 11rem is a close fallback. */
+  --cta-pad-y: clamp(40px, 7vh, 96px);
+  position: relative;
+  overflow: clip;
+  min-height: max(560px, calc(100vh - var(--footer-h, 11rem)));
+  min-height: max(560px, calc(100svh - var(--footer-h, 11rem)));
+  display: grid;
+  align-items: center;
+  padding: var(--cta-pad-y) clamp(20px, 5vw, 80px);
+  background: var(--cta-bg);
+  color: var(--cta-white);
+}
+
+.cta__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 56px);
+}
+
+/* ---- heading (left) ---- */
+.cta__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--cta-font);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+.cta__line {
+  display: block;
+  overflow: hidden;
+  /* room for the glyphs inside the mask */
+  padding: .05em 0 .09em;
+  margin: -.05em 0 -.09em;
+}
+.cta__line > span { display: inline-block; }
+.cta__line--small { font-size: .8em; margin-bottom: .14em; }
+.cta__key { font-style: normal; color: var(--cta-lime); }
+.cta.is-ready .cta__key {
+  /* LIFE fills with lime from left to right as it lands */
+  background-image: linear-gradient(90deg, var(--cta-lime) 0 46%, var(--cta-white) 54% 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 .04em;
+  margin: 0 -.04em;
+}
+
+.cta__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta__link:not([href]) { cursor: default; }
+/* a thin lime line draws under the call to action on hover / focus */
+.cta__rule {
+  display: block;
+  width: min(100%, 7.4em);
+  height: 2px;
+  margin-top: .22em;
+  background: var(--cta-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--cta-ease);
+}
+.cta__link[href]:hover .cta__rule,
+.cta__link[href]:focus-visible .cta__rule { transform: scaleX(1); }
+.cta__link:focus { outline: none; }
+.cta__link:focus-visible { outline: 2px solid var(--cta-lime); outline-offset: 8px; }
+
+/* ---- sculpture (right) ---- */
+.cta__stage {
+  position: relative;
+  aspect-ratio: 1;
+  /* square, so its height is capped by what is left of the final viewport */
+  width: min(100%, 900px, calc(100svh - var(--footer-h, 11rem) - 2 * var(--cta-pad-y)));
+  min-width: min(100%, 420px);
+  justify-self: end;
+}
+/* the canvas bleeds past the stage so the leaning, rippling form never clips */
+.cta__canvas {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  display: block;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.cta.is-live .cta__canvas { opacity: 1; }
+.cta__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+.cta.no-webgl .cta__fallback { display: block; }
+.cta.no-webgl .cta__canvas { display: none; }
+
+.cta .vh, .footer .vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- phones and portrait tablets: the sculpture above, the words below ---- */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 539px) {
+  .cta {
+    align-items: center;
+    padding-top: clamp(56px, 9vh, 110px);
+    padding-bottom: clamp(48px, 8vh, 100px);
+  }
+  .cta__inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cta__stage {
+    order: -1;
+    /* above the title; sized so sculpture + title + footer fit the final screen */
+    width: min(88%, 560px, calc(100svh - var(--footer-h, 11rem) - min(38vw, 16.5rem) - 13rem));
+    min-width: min(70%, 240px);
+    justify-self: center;
+    margin-bottom: clamp(8px, 3vh, 32px);
+  }
+  .cta__title { font-size: clamp(2.3rem, 11.5vw, 5rem); }
+}
+
+/* ---- short landscape screens (phones turned sideways, small laptop windows):
+   the CTA gets the whole screen, side by side, sized from the height ---- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .cta {
+    --cta-pad-y: clamp(24px, 7vh, 48px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: var(--cta-pad-y);
+    padding-bottom: var(--cta-pad-y);
+  }
+  .cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); }
+  .cta__stage {
+    order: 0;
+    width: min(100%, calc(100svh - 2 * var(--cta-pad-y)));
+    min-width: 0;
+    justify-self: end;
+    margin: 0;
+  }
+  .cta__title { font-size: clamp(2rem, min(5.4vw, 13vh), 4rem); }
+}
+
+/* ---- reduced motion ---- */
+.cta.is-static .cta__line > span { transform: none !important; }
+.cta.is-static .cta__key { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--cta-lime); }
+@media (prefers-reduced-motion: reduce) {
+  .cta__canvas, .cta__rule { transition: none; }
+}
+
+/* ================================================================ footer */
+.footer {
+  --ft-white: #f3f1ea;
+  --ft-font: 'Space Grotesk', system-ui, sans-serif;
+  position: relative;
+  /* the artwork's concrete-grey band, a shade deeper so the warm white
+     text clears WCAG AA (4.9:1; #7a7b79 was 3.8:1) */
+  background: #686967;
+  color: var(--ft-white);
+  padding: clamp(36px, 6vh, 64px) clamp(20px, 5vw, 80px) clamp(40px, 7vh, 72px);
+  font-family: var(--ft-font);
+}
+.footer__inner { max-width: 1560px; margin: 0 auto; }
+.footer__label, .footer__list { font-size: clamp(.95rem, 1.05vw, 1.1rem); font-weight: 700; line-height: 1.5; }
+.footer__label { margin: 0; font-family: inherit; letter-spacing: normal; }
+.footer__list { list-style: none; margin: 0; padding: 0; }
+.footer__mask { display: inline-block; overflow: hidden; vertical-align: top; }
+.footer__item { display: inline-block; color: inherit; text-decoration: none; }
+a.footer__item { background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.16, 1, .3, 1); }
+a.footer__item:hover, a.footer__item:focus-visible { background-size: 100% 1px; }
+/* comfortable hit area without changing the type or the rhythm: the
+   padding is cancelled by the mask's negative margin */
+.footer__list .footer__mask { padding: 6px 0; margin: -6px 0; }
+.footer__list a.footer__item { padding: 6px 0; margin: -6px 0; }
+@media (pointer: coarse) {
+  .footer__list .footer__mask { padding: 11px 0; margin: -11px 0; }
+  .footer__list a.footer__item { padding: 11px 0; margin: -11px 0; }
+}
+a.footer__item:focus { outline: none; }
+a.footer__item:focus-visible { outline: 2px solid var(--ft-white); outline-offset: 3px; }
+.footer.is-static .footer__label, .footer.is-static .footer__item { transform: none !important; }
