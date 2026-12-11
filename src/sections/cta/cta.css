@@ -210,4 +210,64 @@ a.footer__item:hover, a.footer__item:focus-visible { background-size: 100% 1px; 
 }
 a.footer__item:focus { outline: none; }
 a.footer__item:focus-visible { outline: 2px solid var(--ft-white); outline-offset: 3px; }
+/* In the list the links carry an invisible tap padding, and the reveal mask
+   clips: an outline there was hidden, or (unclipped) wrapped the padding and
+   crossed the next line. Draw the ring around the text instead, and let the
+   mask stop clipping while a link in it has keyboard focus (the reveal is
+   over by then). */
+.footer__list { --ft-hit: 6px; }
+@media (pointer: coarse) {
+  /* touch: rows sit 44px apart, so each link's 44px tap area meets the next
+     one's instead of overlapping it (a tap low on one line opened the next) */
+  .footer { --ft-gap: max(0px, calc(44px - 1.5em)); }
+  .footer__list { --ft-hit: calc(var(--ft-gap) / 2); }
+  .footer__list li + li { margin-top: var(--ft-gap); }
+  /* the label keeps the same rhythm as the lines under it, as in the artwork */
+  .footer__label { margin-bottom: var(--ft-gap); }
+  .footer__list .footer__mask { padding: var(--ft-hit) 0; margin: calc(-1 * var(--ft-hit)) 0; }
+  .footer__list a.footer__item { padding: var(--ft-hit) 0; margin: calc(-1 * var(--ft-hit)) 0; }
+}
+.footer__list a.footer__item { position: relative; }
+.footer__list a.footer__item:focus-visible { outline: none; }
+.footer__list a.footer__item::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--ft-hit) - 3px) -6px;
+  border: 2px solid var(--ft-white);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.footer__list a.footer__item:focus-visible::after { opacity: 1; }
+.footer__mask:has(:focus-visible) { overflow: visible; }
 .footer.is-static .footer__label, .footer.is-static .footer__item { transform: none !important; }
+
+/* Instagram: same line, weight and size as the other contact details; the
+   glyph sits on the cap height and the underline runs under the handle only. */
+a.footer__item.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  background: none;
+}
+.footer__icon {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+.footer__social-text {
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.16, 1, .3, 1);
+}
+a.footer__social:hover .footer__social-text,
+a.footer__social:focus-visible .footer__social-text { background-size: 100% 1px; }
+a.footer__social:hover .footer__icon,
+a.footer__social:focus-visible .footer__icon { transform: rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) {
+  .footer__icon, .footer__social-text { transition: none; }
+  a.footer__social:hover .footer__icon, a.footer__social:focus-visible .footer__icon { transform: none; }
+}

@@ -67,6 +67,9 @@ function wireContact(section, footer, contact) {
     s.textContent = 'WhatsApp';
     items.push(s);
   }
+  if (contact.instagram?.handle && /^https:\/\/(www\.)?instagram\.com\//.test(contact.instagram.url)) {
+    items.push(instagramLink(contact.instagram));
+  }
   list.replaceChildren(...items.map((el) => {
     const li = document.createElement('li');
     const mask = document.createElement('span');
@@ -76,6 +79,43 @@ function wireContact(section, footer, contact) {
     li.append(mask);
     return li;
   }));
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+// Outline Instagram glyph: drawn in currentColor so it follows the footer's
+// text colour; decorative, since the link text names the account.
+function instagramIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'footer__icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const shapes = [
+    ['rect', { x: 3, y: 3, width: 18, height: 18, rx: 5.2 }],
+    ['circle', { cx: 12, cy: 12, r: 4.1 }],
+    ['circle', { cx: 17.35, cy: 6.65, r: 1.15, fill: 'currentColor', stroke: 'none' }],
+  ];
+  for (const [tag, attrs] of shapes) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  }
+  return svg;
+}
+function instagramLink({ handle, url }) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.classList.add('footer__social');
+  const text = document.createElement('span');
+  text.className = 'footer__social-text';
+  text.textContent = `@${handle}`;
+  const sr = document.createElement('span');
+  sr.className = 'vh';
+  sr.textContent = ' on Instagram (opens in a new tab)';
+  a.append(instagramIcon(), text, sr);
+  return a;
 }
 
 export async function initCta(section, { footer = document.querySelector('.footer'), contact = CONTACT } = {}) {

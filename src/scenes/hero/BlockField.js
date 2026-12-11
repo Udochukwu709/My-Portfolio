@@ -29,7 +29,11 @@ export const HERO_CONFIG = {
   settle: 0.0015,           // below this everything snaps to rest and rendering stops
   accent: { strength: 1.6, scale: 0.17, floor: 0.08 },   // floor: every block gets a faint underglow
   desktop: { cols: 60, rows: 28, offsetX: -7, dpr: 1.75, shadows: true },
-  mobile: { cols: 26, rows: 36, offsetX: -2, dpr: 1.35, shadows: false },
+  // Phones: a denser, smaller-block wall seen from further back, so it keeps
+  // the artwork's receding perspective instead of a few giant blocks.
+  // Still two draw calls, no shadows, no MSAA; DPR capped at 1.75 (was 1.35,
+  // which left the facets soft on 3x phone screens).
+  mobile: { cols: 34, rows: 46, offsetX: -3, dpr: 1.75, shadows: false },
 };
 
 // Smooth value noise for the (static) lime accent areas.
@@ -241,9 +245,12 @@ export function createBlockField({ canvas, reducedMotion = false, mobile = false
       camera.position.set(4.6, -0.5, 9.2);
       look.set(-2.4, 0.5, 0);
     } else {
-      camera.fov = 58;
-      camera.position.set(2.4, -0.6, 8.5);
-      look.set(-2.6, 0.4, 0);
+      // Portrait: further back and narrower, so the wall still recedes to
+      // the left in perspective (a close, wide camera made each block fill
+      // a quarter of a phone screen).
+      camera.fov = 42;
+      camera.position.set(9, -1, 12);
+      look.set(-3, 0.3, 0);
     }
     camera.aspect = aspect;
     restCam.copy(camera.position);

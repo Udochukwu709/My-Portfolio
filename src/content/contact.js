@@ -8,6 +8,9 @@ export const CONTACT = {
   // WhatsApp: the same number in international form (+234, leading 0
   // dropped), confirmed by the owner. Set to null to fall back to the phone.
   whatsapp: 'https://wa.me/2348037241201',
+
+  // Instagram, supplied by the owner. Shown in the footer as @handle.
+  instagram: { handle: 'UdoPrime01', url: 'https://www.instagram.com/udoprime01/' },
 };
 
 // The single destination of the "Let's bring it to life" call to action:

@@ -77,6 +77,58 @@
   text-shadow: 0 1px 10px rgba(0,0,0,.85);
 }
 
+/* ---------------------------------------------------------------- phones
+   Composed for the phone rather than scaled down from desktop. */
+
+/* Portrait phones: the headline is sized to the width, so "EXPERIENCES."
+   (the longest line, ~6.46em) spans about 81% of the screen at every phone
+   width (40px at 320, 49px at 390, 54px at 430). The svh term keeps
+   short screens (e.g. 320x568 with the address bar) from crowding. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero { min-height: 0; }
+  .hero__content {
+    width: 100%;
+    /* equal top and bottom: clear of the Contact link, still centred */
+    padding: calc(clamp(16px, 3.2vh, 36px) + 56px) max(20px, 6vw);
+  }
+  .hero__title {
+    font-size: clamp(2.2rem, min(12.6vw, 7.4svh), 4.6rem);
+    line-height: .94;
+    letter-spacing: -.005em;
+  }
+  .hero__sub {
+    margin-top: clamp(1.15rem, 3.2svh, 1.75rem);
+    max-width: 30ch;
+    font-size: clamp(.98rem, 4.2vw, 1.1rem);
+    line-height: 1.55;
+  }
+  /* the wall is denser on phones: a wider pool of shade under the words */
+  .hero__scrim {
+    background:
+      radial-gradient(ellipse 78% 30% at 50% 50%, rgba(5,6,5,.62) 0%, rgba(5,6,5,.34) 58%, rgba(5,6,5,0) 100%),
+      linear-gradient(180deg, rgba(5,6,5,.45) 0%, rgba(5,6,5,0) 16%, rgba(5,6,5,0) 80%, rgba(5,6,5,.75) 100%);
+  }
+}
+
+/* Landscape phones: the screen is short, so the hero is exactly one screen
+   (no 520px floor forcing a scroll) and the type is sized to the height. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero { min-height: 0; }
+  .hero__content { padding: calc(clamp(12px, 3.2vh, 36px) + 44px) 8vw 20px; }
+  .hero__title { font-size: clamp(1.75rem, min(5.6vw, 10.6svh), 3.4rem); }
+  .hero__sub {
+    margin-top: clamp(.75rem, 3.6svh, 1.3rem);
+    max-width: 44ch;
+    font-size: clamp(.9rem, 3.6svh, 1.05rem);
+    line-height: 1.45;
+  }
+  .hero__scrim {
+    background:
+      radial-gradient(ellipse 44% 44% at 50% 54%, rgba(5,6,5,.58) 0%, rgba(5,6,5,.3) 60%, rgba(5,6,5,0) 100%),
+      linear-gradient(180deg, rgba(5,6,5,.35) 0%, rgba(5,6,5,0) 22%, rgba(5,6,5,0) 76%, rgba(5,6,5,.7) 100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__bg canvas { transition: none; }
 }
